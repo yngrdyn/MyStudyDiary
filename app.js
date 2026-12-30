@@ -1,115 +1,147 @@
-const CLAVE_SESIONES = "diario-de-estudio-sesiones";
+const SESSIONS_KEY = "study-diary-sessions";
+const LEGACY_SESSIONS_KEY = "diario-de-estudio-sesiones";
 
-const formulario = document.querySelector("#formulario");
-const campoFecha = document.querySelector("#fecha");
-const campoTema = document.querySelector("#tema");
-const campoMinutos = document.querySelector("#minutos");
-const mensajeError = document.querySelector("#error");
-const listaSesiones = document.querySelector("#lista-sesiones");
-const sinSesiones = document.querySelector("#sin-sesiones");
-const numeroRacha = document.querySelector("#racha");
-const textoDias = document.querySelector("#texto-dias");
+const form = document.querySelector("#session-form");
+const dateField = document.querySelector("#date");
+const topicField = document.querySelector("#topic");
+const minutesField = document.querySelector("#minutes");
+const errorMessage = document.querySelector("#error");
+const sessionList = document.querySelector("#session-list");
+const noSessions = document.querySelector("#no-sessions");
+const streakNumber = document.querySelector("#streak");
+const daysText = document.querySelector("#days-text");
 
-// Construimos la fecha con componentes locales, sin convertirla a UTC.
-function fechaLocal(fecha) {
-  const año = fecha.getFullYear();
-  const mes = String(fecha.getMonth() + 1).padStart(2, "0");
-  const dia = String(fecha.getDate()).padStart(2, "0");
-  return `${año}-${mes}-${dia}`;
+// Build the date from local components instead of converting it to UTC.
+function localDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
-function cargarSesiones() {
+let storageReady = true;
+
+function validSession(session) {
+  return session && typeof session.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(session.date) &&
+    typeof session.topic === "string" && typeof session.minutes === "number" &&
+    Number.isFinite(session.minutes) && session.minutes > 0;
+}
+
+function loadSessions() {
   try {
-    const datos = localStorage.getItem(CLAVE_SESIONES);
-    const guardadas = datos ? JSON.parse(datos) : [];
-    return Array.isArray(guardadas) ? guardadas : [];
+    const savedData = localStorage.getItem(SESSIONS_KEY);
+    if (savedData !== null) {
+      const savedSessions = JSON.parse(savedData);
+      if (!Array.isArray(savedSessions) || !savedSessions.every(validSession)) {
+        throw new Error("Invalid saved sessions");
+      }
+      return savedSessions;
+    }
+
+    const legacyData = localStorage.getItem(LEGACY_SESSIONS_KEY);
+    if (legacyData === null) return [];
+
+    const legacySessions = JSON.parse(legacyData);
+    if (!Array.isArray(legacySessions)) throw new Error("Invalid saved sessions");
+
+    // Keep the original data as a backup after copying it to the new format.
+    const migratedSessions = legacySessions.map((session) => ({
+      date: session.fecha,
+      topic: session.tema,
+      minutes: session.minutos
+    }));
+    if (!migratedSessions.every(validSession)) throw new Error("Invalid saved sessions");
+    localStorage.setItem(SESSIONS_KEY, JSON.stringify(migratedSessions));
+    return migratedSessions;
   } catch (error) {
-    mensajeError.textContent = "No se han podido cargar las sesiones guardadas.";
+    storageReady = false;
+    errorMessage.textContent = "Could not load saved sessions. Your existing data has not been changed.";
     return [];
   }
 }
 
-let sesiones = cargarSesiones();
-campoFecha.value = fechaLocal(new Date());
+let sessions = loadSessions();
+dateField.value = localDate(new Date());
 
-function calcularRacha() {
-  const diasEstudiados = new Set(sesiones.map((sesion) => sesion.fecha));
-  const dia = new Date();
-  dia.setHours(0, 0, 0, 0);
+function calculateStreak() {
+  const studyDays = new Set(sessions.map((session) => session.date));
+  const day = new Date();
+  day.setHours(0, 0, 0, 0);
 
-  // Si hoy aún no hay sesión, empezamos a contar desde ayer.
-  if (!diasEstudiados.has(fechaLocal(dia))) {
-    dia.setDate(dia.getDate() - 1);
+  // If there is no session today, start counting from yesterday.
+  if (!studyDays.has(localDate(day))) {
+    day.setDate(day.getDate() - 1);
   }
 
-  let racha = 0;
-  while (diasEstudiados.has(fechaLocal(dia))) {
-    racha++;
-    dia.setDate(dia.getDate() - 1);
+  let streak = 0;
+  while (studyDays.has(localDate(day))) {
+    streak++;
+    day.setDate(day.getDate() - 1);
   }
-  return racha;
+  return streak;
 }
 
-function mostrarSesiones() {
-  listaSesiones.replaceChildren();
-  sinSesiones.hidden = sesiones.length > 0;
+function showSessions() {
+  sessionList.replaceChildren();
+  noSessions.hidden = sessions.length > 0;
 
-  // Las fechas en formato AAAA-MM-DD se pueden ordenar como texto.
-  const ordenadas = [...sesiones].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  // Dates in YYYY-MM-DD format can be sorted as text.
+  const sortedSessions = [...sessions].sort((a, b) => b.date.localeCompare(a.date));
 
-  for (const sesion of ordenadas) {
-    const elemento = document.createElement("li");
-    elemento.className = "sesion";
+  for (const session of sortedSessions) {
+    const item = document.createElement("li");
+    item.className = "session";
 
-    const detalles = document.createElement("div");
-    const tema = document.createElement("p");
-    tema.className = "sesion-tema";
-    tema.textContent = sesion.tema;
+    const details = document.createElement("div");
+    const topic = document.createElement("p");
+    topic.className = "session-topic";
+    topic.textContent = session.topic;
 
-    const fecha = document.createElement("p");
-    fecha.className = "sesion-fecha";
-    const [año, mes, dia] = sesion.fecha.split("-");
-    fecha.textContent = `${dia}/${mes}/${año}`;
+    const date = document.createElement("p");
+    date.className = "session-date";
+    const [year, month, day] = session.date.split("-");
+    date.textContent = `${day}/${month}/${year}`;
 
-    const minutos = document.createElement("span");
-    minutos.className = "sesion-minutos";
-    minutos.textContent = `${sesion.minutos} min`;
+    const minutes = document.createElement("span");
+    minutes.className = "session-minutes";
+    minutes.textContent = `${session.minutes} min`;
 
-    detalles.append(tema, fecha);
-    elemento.append(detalles, minutos);
-    listaSesiones.append(elemento);
+    details.append(topic, date);
+    item.append(details, minutes);
+    sessionList.append(item);
   }
 
-  const racha = calcularRacha();
-  numeroRacha.textContent = racha;
-  textoDias.textContent = racha === 1 ? "día" : "días";
+  const streak = calculateStreak();
+  streakNumber.textContent = streak;
+  daysText.textContent = streak === 1 ? "day" : "days";
 }
 
-formulario.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  mensajeError.textContent = "";
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!storageReady) return;
+  errorMessage.textContent = "";
 
-  const tema = campoTema.value.trim();
-  const minutos = Number(campoMinutos.value);
-  if (!tema || !Number.isFinite(minutos) || minutos <= 0) {
-    mensajeError.textContent = "Escribe un tema y unos minutos mayores que 0.";
+  const topic = topicField.value.trim();
+  const minutes = Number(minutesField.value);
+  if (!topic || !Number.isFinite(minutes) || minutes <= 0) {
+    errorMessage.textContent = "Enter a topic and a number of minutes greater than 0.";
     return;
   }
 
-  const nuevaSesion = { fecha: campoFecha.value, tema, minutos };
-  const nuevasSesiones = [nuevaSesion, ...sesiones];
+  const newSession = { date: dateField.value, topic, minutes };
+  const updatedSessions = [newSession, ...sessions];
 
   try {
-    localStorage.setItem(CLAVE_SESIONES, JSON.stringify(nuevasSesiones));
+    localStorage.setItem(SESSIONS_KEY, JSON.stringify(updatedSessions));
   } catch (error) {
-    mensajeError.textContent = "No se ha podido guardar la sesión en este navegador.";
+    errorMessage.textContent = "Could not save the session in this browser.";
     return;
   }
 
-  sesiones = nuevasSesiones;
-  formulario.reset();
-  campoFecha.value = fechaLocal(new Date());
-  mostrarSesiones();
+  sessions = updatedSessions;
+  form.reset();
+  dateField.value = localDate(new Date());
+  showSessions();
 });
 
-mostrarSesiones();
+showSessions();

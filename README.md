@@ -2,6 +2,9 @@
 
 MyStudyDiary is a simple study journal to help you build a consistent learning habit, one day at a time. Log your study sessions, keep track of what you've learned, and stay motivated by watching your streak grow. 🔥
 
+> [!NOTE]
+> **AI-built:** This app was created and continues to be developed using AI and AI agents.
+
 Check out the **[live version](https://yngrdyn.github.io/MyStudyDiary/)**!
 
 ![MyStudyDiary showing the study streak, session form, and session list](screenshot.png)
@@ -14,7 +17,7 @@ Check out the **[live version](https://yngrdyn.github.io/MyStudyDiary/)**!
 - **Pick up where you left off:** sessions are saved in your browser's local storage.
 - **Study on any screen:** the layout adapts to mobile and desktop.
 
-> The application interface is currently in Spanish. Study sessions are stored locally in your browser and are not synced across devices.
+> Study sessions are stored locally in your browser and are not synced across devices.
 
 ## Built with
 

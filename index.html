@@ -1,54 +1,54 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diario de Estudio</title>
+  <title>Study Diary</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <main class="contenedor">
-    <header class="encabezado">
-      <p class="etiqueta">TU ESPACIO DE APRENDIZAJE</p>
-      <h1>Diario de Estudio</h1>
-      <p>Un día a la vez, cada sesión cuenta.</p>
+  <main class="container">
+    <header class="header">
+      <p class="eyebrow">YOUR LEARNING SPACE</p>
+      <h1>Study Diary</h1>
+      <p>One day at a time, every session counts.</p>
     </header>
 
-    <section class="racha" aria-labelledby="titulo-racha">
+    <section class="streak" aria-labelledby="streak-title">
       <div>
-        <p class="etiqueta etiqueta-clara" id="titulo-racha">TU RACHA ACTUAL</p>
-        <p class="numero-racha"><span aria-hidden="true">🔥</span> <span id="racha">0</span> <span id="texto-dias">días</span></p>
-        <p class="descripcion-racha">Cada día de estudio suma.</p>
+        <p class="eyebrow eyebrow-light" id="streak-title">YOUR CURRENT STREAK</p>
+        <p class="streak-number"><span aria-hidden="true">🔥</span> <span id="streak">0</span> <span id="days-text">days</span></p>
+        <p class="streak-description">Every day of study counts.</p>
       </div>
     </section>
 
-    <section class="tarjeta" aria-labelledby="titulo-formulario">
-      <h2 id="titulo-formulario">Registrar una sesión</h2>
-      <form id="formulario">
-        <div class="campos">
-          <div class="campo">
-            <label for="fecha">Fecha</label>
-            <input id="fecha" name="fecha" type="date" required>
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Log a session</h2>
+      <form id="session-form">
+        <div class="fields">
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required>
           </div>
-          <div class="campo campo-tema">
-            <label for="tema">Tema</label>
-            <input id="tema" name="tema" type="text" placeholder="¿Qué has estudiado?" required>
+          <div class="field field-topic">
+            <label for="topic">Topic</label>
+            <input id="topic" name="topic" type="text" placeholder="What did you study?" required>
           </div>
-          <div class="campo">
-            <label for="minutos">Minutos</label>
-            <input id="minutos" name="minutos" type="number" min="0" step="any" placeholder="Ej. 45" required>
+          <div class="field">
+            <label for="minutes">Minutes</label>
+            <input id="minutes" name="minutes" type="number" min="0" step="any" placeholder="e.g. 45" required>
           </div>
         </div>
-        <button type="submit">Guardar sesión</button>
+        <button type="submit">Save session</button>
         <p id="error" class="error" role="alert"></p>
       </form>
     </section>
 
-    <section class="tarjeta" aria-labelledby="titulo-sesiones">
-      <h2 id="titulo-sesiones">Tus sesiones</h2>
-      <p id="sin-sesiones" class="vacio">Todavía no hay sesiones. ¡Empieza con la primera!</p>
-      <ul id="lista-sesiones" class="lista-sesiones"></ul>
+    <section class="card" aria-labelledby="sessions-title">
+      <h2 id="sessions-title">Your sessions</h2>
+      <p id="no-sessions" class="empty">No sessions yet. Start with your first one!</p>
+      <ul id="session-list" class="session-list"></ul>
     </section>
   </main>
 </body>
