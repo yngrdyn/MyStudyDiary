@@ -33,9 +33,20 @@ session today but there was one yesterday, the streak remains active and counts 
 
 ## Boundaries
 - ✅ Always: follow the date and streak rules and keep interface text in English.
+- ✅ Always: update `MEMORY.md` after completing every task.
 - ⚠️ Ask first: creating new files or changing the saved data format.
 - 🚫 Never: add dependencies, frameworks, or a build step.
 
 ## Verification
 - There are no tests or linting. Test by opening `index.html` in a browser.
 - To test with a clean history, use a separate browser profile or origin; avoid deleting a user's saved data.
+
+## Memory
+- At the start of a task, read `MEMORY.md` to understand the project's current status and
+previous decisions.
+- After completing a task, update it with the current status, important decisions (and why),
+and mistakes to avoid.
+- Keep it brief (maximum ~50 lines): summarize or remove anything that is no longer useful.
+- If something becomes a permanent rule, propose moving it to `AGENTS.md` instead of
+leaving it in the memory.
+- Never store sensitive data (keys, tokens, or personal information).
