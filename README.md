@@ -2,6 +2,8 @@
 
 MyStudyDiary is a simple study journal to help you build a consistent learning habit, one day at a time. Log your study sessions, keep track of what you've learned, and stay motivated by watching your streak grow. 🔥
 
+Check out the **[live version](https://yngrdyn.github.io/MyStudyDiary/)**!
+
 ![MyStudyDiary showing the study streak, session form, and session list](screenshot.png)
 
 ## Features
