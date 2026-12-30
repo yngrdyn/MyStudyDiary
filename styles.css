@@ -1,0 +1,214 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #25283a;
+  background: #f6f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.contenedor {
+  width: min(100% - 40px, 800px);
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+.encabezado {
+  margin-bottom: 32px;
+}
+
+.etiqueta {
+  margin: 0 0 10px;
+  color: #6856cc;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+h1, h2, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.04em;
+}
+
+.encabezado > p:last-child {
+  margin-bottom: 0;
+  color: #74778a;
+}
+
+.racha {
+  margin-bottom: 24px;
+  padding: 30px 32px;
+  border-radius: 20px;
+  color: white;
+  background: linear-gradient(120deg, #6553c8, #8b75e4);
+  box-shadow: 0 12px 30px rgba(90, 73, 180, 0.16);
+}
+
+.etiqueta-clara {
+  color: #e6e1ff;
+}
+
+.numero-racha {
+  margin: 12px 0 6px;
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.descripcion-racha {
+  margin-bottom: 0;
+  color: #e8e4ff;
+  font-size: 0.95rem;
+}
+
+.tarjeta {
+  margin-bottom: 24px;
+  padding: 28px 32px;
+  border: 1px solid #e9e9f1;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 8px 25px rgba(37, 40, 58, 0.04);
+}
+
+h2 {
+  margin-bottom: 24px;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 0.8fr;
+  gap: 16px;
+}
+
+.campo {
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #dedfe9;
+  border-radius: 9px;
+  background: #fff;
+  color: #25283a;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+input::placeholder {
+  color: #a0a2b1;
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 3px solid #c6bcff;
+  outline-offset: 2px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #6957cb;
+  color: white;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #5746b2;
+}
+
+.error {
+  margin: 12px 0 0;
+  color: #b3263c;
+  font-size: 0.9rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+.vacio {
+  margin-bottom: 0;
+  color: #74778a;
+  font-size: 0.95rem;
+}
+
+.lista-sesiones {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sesion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid #f0f0f5;
+}
+
+.sesion-tema {
+  margin: 0 0 5px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.sesion-fecha {
+  margin: 0;
+  color: #74778a;
+  font-size: 0.85rem;
+}
+
+.sesion-minutos {
+  flex-shrink: 0;
+  color: #6957cb;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .contenedor {
+    padding: 36px 0;
+  }
+
+  .racha, .tarjeta {
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  .campos {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
+}

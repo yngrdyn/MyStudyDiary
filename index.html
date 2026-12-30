@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diario de Estudio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <p class="etiqueta">TU ESPACIO DE APRENDIZAJE</p>
+      <h1>Diario de Estudio</h1>
+      <p>Un día a la vez, cada sesión cuenta.</p>
+    </header>
+
+    <section class="racha" aria-labelledby="titulo-racha">
+      <div>
+        <p class="etiqueta etiqueta-clara" id="titulo-racha">TU RACHA ACTUAL</p>
+        <p class="numero-racha"><span aria-hidden="true">🔥</span> <span id="racha">0</span> <span id="texto-dias">días</span></p>
+        <p class="descripcion-racha">Cada día de estudio suma.</p>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Registrar una sesión</h2>
+      <form id="formulario">
+        <div class="campos">
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required>
+          </div>
+          <div class="campo campo-tema">
+            <label for="tema">Tema</label>
+            <input id="tema" name="tema" type="text" placeholder="¿Qué has estudiado?" required>
+          </div>
+          <div class="campo">
+            <label for="minutos">Minutos</label>
+            <input id="minutos" name="minutos" type="number" min="0" step="any" placeholder="Ej. 45" required>
+          </div>
+        </div>
+        <button type="submit">Guardar sesión</button>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-sesiones">
+      <h2 id="titulo-sesiones">Tus sesiones</h2>
+      <p id="sin-sesiones" class="vacio">Todavía no hay sesiones. ¡Empieza con la primera!</p>
+      <ul id="lista-sesiones" class="lista-sesiones"></ul>
+    </section>
+  </main>
+</body>
+</html>
